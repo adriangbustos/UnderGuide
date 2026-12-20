@@ -1,7 +1,11 @@
 import { createHash } from "node:crypto";
+import { execFile } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { setTimeout as delay } from "node:timers/promises";
 import path from "node:path";
+import { promisify } from "node:util";
+import { classifyRetrievedPage as classifyPage } from "./live-status-evidence.mjs";
+import { selectBatch } from "./live-status-queue.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const DATA = path.join(ROOT, "data");
@@ -10,14 +14,34 @@ const limitArg = process.argv.findIndex((arg) => arg === "--limit");
 const REQUESTED_LIMIT = ALL
   ? Number.POSITIVE_INFINITY
   : limitArg >= 0
-    ? Math.max(1, Number.parseInt(process.argv[limitArg + 1] ?? "50", 10) || 50)
-    : 50;
+    ? Math.max(1, Number.parseInt(process.argv[limitArg + 1] ?? "500", 10) || 500)
+    : 500;
 const CONCURRENCY = 4;
 const TIMEOUT_MS = 25_000;
 const USER_AGENT = "Mozilla/5.0 (compatible; UnderGuideStatusChecker/0.1)";
+const hostNextRequest = new Map();
+const hostQueues = new Map();
+const execFileAsync = promisify(execFile);
 
 const now = () => new Date().toISOString();
 const sleep = (ms) => delay(ms);
+
+async function withHostLimit(host, action) {
+  const previous = hostQueues.get(host) ?? Promise.resolve();
+  let unlock;
+  const current = new Promise((resolve) => { unlock = resolve; });
+  hostQueues.set(host, previous.then(() => current));
+  await previous;
+  try {
+    const scheduled = hostNextRequest.get(host) ?? 0;
+    if (scheduled > Date.now()) await sleep(scheduled - Date.now());
+    const interval = host.endsWith("myworkdayjobs.com") ? 2500 + Math.random() * 500 : 500;
+    hostNextRequest.set(host, Date.now() + interval);
+    return await action();
+  } finally {
+    unlock();
+  }
+}
 
 function readJson(name) {
   return JSON.parse(readFileSync(path.join(DATA, name), "utf8"));
@@ -101,25 +125,6 @@ function buildUrlMap() {
   return entries;
 }
 
-function selectPilot(entries) {
-  const hash = (entry, salt) =>
-    createHash("sha1").update(`${salt}:${entry.fingerprint}:${entry.url}`).digest("hex");
-  const sorted = [...entries].sort((a, b) => hash(a, "pilot-v1").localeCompare(hash(b, "pilot-v1")));
-  const direct = sorted.filter((entry) => !entry.url.includes("go.vansh.nyc")).slice(0, 10);
-  const recovered = sorted.filter((entry) => entry.url.includes("go.vansh.nyc") && entry.url_origin === "recovered");
-  const original = sorted.filter((entry) => entry.url.includes("go.vansh.nyc") && entry.url_origin === "source");
-  const picked = [...direct, ...recovered.slice(0, 20), ...original.slice(0, 20)];
-  const seen = new Set(picked.map((entry) => entry.opportunity_index));
-  for (const entry of sorted) {
-    if (picked.length >= REQUESTED_LIMIT && !ALL) break;
-    if (!seen.has(entry.opportunity_index)) {
-      picked.push(entry);
-      seen.add(entry.opportunity_index);
-    }
-  }
-  return picked.slice(0, REQUESTED_LIMIT);
-}
-
 function platformFor(url) {
   let host;
   try {
@@ -143,20 +148,30 @@ function platformFor(url) {
 
 async function request(url, options = {}) {
   const headers = { "user-agent": USER_AGENT, accept: options.accept ?? "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8" };
+  const host = new URL(url).hostname.toLowerCase();
   for (let attempt = 0; attempt < 3; attempt += 1) {
     try {
-      const response = await fetch(url, {
-        redirect: options.redirect ?? "manual",
-        headers,
-        signal: AbortSignal.timeout(TIMEOUT_MS),
-      });
+      const response = await withHostLimit(host, () =>
+        fetch(url, {
+          redirect: options.redirect ?? "manual",
+          headers,
+          signal: AbortSignal.timeout(TIMEOUT_MS),
+        }),
+      );
       const challenged = response.headers.get("cf-mitigated") === "challenge";
       const retryable = response.status === 429 || response.status >= 500;
       if (retryable && !challenged && attempt < 2) {
-        const retryAfter = Number(response.headers.get("retry-after"));
-        const backoff = Number.isFinite(retryAfter) && retryAfter > 0
-          ? Math.min(retryAfter * 1000, 60_000)
-          : 1000 * (attempt + 1);
+        const retryAfterHeader = response.headers.get("retry-after");
+        const retryAfterSeconds = Number(retryAfterHeader);
+        const retryAfterDate = Date.parse(retryAfterHeader ?? "");
+        const retryAfter = Number.isFinite(retryAfterSeconds) && retryAfterSeconds > 0
+          ? retryAfterSeconds * 1000
+          : Number.isFinite(retryAfterDate)
+            ? Math.max(0, retryAfterDate - Date.now())
+            : 0;
+        const backoff = retryAfter
+          ? Math.min(retryAfter, 60_000)
+          : 1000 * (attempt + 1) + Math.random() * 500;
         await response.body?.cancel();
         await sleep(backoff);
         continue;
@@ -465,6 +480,54 @@ function visibleText(html) {
     .toLowerCase();
 }
 
+function classifyRetrievedPage(entry, finalUrl, platform, html, source, httpStatus) {
+  const decision = classifyPage(html, entry.name, httpStatus);
+  return result(entry, finalUrl, platform, decision.classification, decision.confidence, `${source}: ${decision.evidence}`, {
+    adapter: source.toLowerCase(),
+    http_status: httpStatus,
+  });
+}
+
+async function obscuraCheck(entry, finalUrl, platform, httpStatus) {
+  const command = process.env.OBSCURA_PATH ?? "obscura";
+  try {
+    const { stdout } = await withHostLimit(new URL(finalUrl).hostname.toLowerCase(), () =>
+      execFileAsync(command, [
+        "fetch", finalUrl, "--dump", "html", "--timeout", "20", "--wait-until", "domcontentloaded",
+      ], { timeout: 30_000, maxBuffer: 2_000_000, windowsHide: true }),
+    );
+    return classifyRetrievedPage(entry, finalUrl, platform, stdout, "Obscura", httpStatus);
+  } catch (error) {
+    return result(entry, finalUrl, platform, "unknown", "low", `Obscura failed: ${error.message}`, {
+      adapter: "obscura",
+      http_status: httpStatus,
+      error: error.code === "ENOENT" ? "obscura_unavailable" : "obscura_error",
+    });
+  }
+}
+
+async function scraplingCheck(entry, finalUrl, platform) {
+  const command = process.env.SCRAPLING_PYTHON ?? "python";
+  const helper = path.join(ROOT, "scripts", "scrapling-fetch.py");
+  try {
+    const { stdout } = await withHostLimit(new URL(finalUrl).hostname.toLowerCase(), () =>
+      execFileAsync(command, [helper, finalUrl], {
+        timeout: 30_000,
+        maxBuffer: 2_000_000,
+        windowsHide: true,
+      }),
+    );
+    const fetched = JSON.parse(stdout);
+    if (fetched.error) throw new Error(fetched.error);
+    return classifyRetrievedPage(entry, fetched.url || finalUrl, platform, fetched.html, "Scrapling", fetched.status);
+  } catch (error) {
+    return result(entry, finalUrl, platform, "unknown", "low", `Scrapling failed: ${error.message}`, {
+      adapter: "scrapling",
+      error: error.code === "ENOENT" ? "scrapling_unavailable" : "scrapling_error",
+    });
+  }
+}
+
 async function genericCheck(entry, finalUrl, platform, resolved) {
   let response = resolved.response;
   if (!response) {
@@ -518,6 +581,7 @@ async function genericCheck(entry, finalUrl, platform, resolved) {
   return result(entry, finalUrl, platform, "unknown", "low", `No reliable structured signal on final page (HTTP ${status}); not enough to call open or closed.`, {
     adapter: null,
     http_status: status,
+    tryRendered: status === 200 && (text.length < 500 || /enable javascript|<noscript|__next|id=["']root["']/i.test(body)),
   });
 }
 
@@ -526,10 +590,15 @@ async function checkEntry(entry) {
   try {
     resolved = await resolveUrl(entry.url);
   } catch (error) {
-    return result(entry, entry.url, platformFor(entry.url), "unknown", "low", `Request failed: ${error.name}: ${error.message}`, {
+    const failed = result(entry, entry.url, platformFor(entry.url), "unknown", "low", `Request failed: ${error.name}: ${error.message}`, {
       adapter: null,
       error: error.name === "TimeoutError" ? "timeout" : "network_error",
     });
+    if (failed.error === "timeout" || failed.error === "network_error") {
+      const scrapling = await scraplingCheck(entry, entry.url, failed.platform);
+      if (!scrapling.error) return scrapling;
+    }
+    return failed;
   }
 
   const { finalUrl } = resolved;
@@ -547,7 +616,14 @@ async function checkEntry(entry) {
       error: error.name === "TimeoutError" ? "timeout" : "network_error",
     });
   }
-  return genericCheck(entry, finalUrl, platform, resolved);
+  const generic = await genericCheck(entry, finalUrl, platform, resolved);
+  if (generic.classification !== "unknown" || !generic.tryRendered) return generic;
+
+  const rendered = await obscuraCheck(entry, finalUrl, platform, generic.http_status);
+  if (!rendered.error) return rendered;
+  if (/http (?:401|403|429)|challenge/i.test(rendered.evidence)) return rendered;
+  const scrapling = await scraplingCheck(entry, finalUrl, platform);
+  return scrapling.error ? (rendered.error === "obscura_unavailable" ? generic : rendered) : scrapling;
 }
 
 async function mapLimit(items, limit, worker) {
@@ -566,10 +642,12 @@ async function mapLimit(items, limit, worker) {
 }
 
 function summarize(results) {
-  const summary = { checked: results.length, open: 0, closed: 0, unknown: 0, errors: 0, by_platform: {}, by_origin: {} };
+  const summary = { checked: results.length, open: 0, closed: 0, unknown: 0, errors: 0, by_platform: {}, by_origin: {}, by_adapter: {} };
   for (const item of results) {
     summary[item.classification] += 1;
     if (item.error) summary.errors += 1;
+    const adapterKey = item.adapter ?? "http";
+    summary.by_adapter[adapterKey] = (summary.by_adapter[adapterKey] ?? 0) + 1;
     const platformKey = platformFor(item.final_url) === "generic" ? new URL(item.final_url).hostname.replace(/^www\./i, "") : item.platform;
     summary.by_platform[platformKey] ??= { open: 0, closed: 0, unknown: 0 };
     summary.by_platform[platformKey][item.classification] += 1;
@@ -689,7 +767,8 @@ function mergeOverlay(results) {
 
 async function main() {
   const entries = buildUrlMap();
-  const selected = ALL || REQUESTED_LIMIT >= entries.length ? entries : selectPilot(entries);
+  const overlay = readJson("live_status_overlay.json");
+  const selected = selectBatch(entries, overlay.entries ?? {}, REQUESTED_LIMIT, Date.now(), ALL);
   console.log(`Checking ${selected.length} URL${selected.length === 1 ? "" : "s"} with concurrency ${CONCURRENCY}...`);
   const results = await mapLimit(selected, CONCURRENCY, async (entry, index) => {
     const item = await checkEntry(entry);

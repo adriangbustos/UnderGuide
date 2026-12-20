@@ -78,11 +78,12 @@ plainly.
    `5xx`) = 1. A failed or weaker attempt must never overwrite stronger prior
    evidence; scripts keep the prior observation and store the weaker attempt in
    `last_attempt`. Do not undo that behavior.
-6. **Pilot mode first.** Default to the 50-URL pilot:
-   `node scripts/live-status.mjs --limit 50`. Run `--all` only after the maintainer
-   explicitly approves a full crawl. Do not raise concurrency, shorten timeouts,
-   or remove retry delays. The script's pilot selector is deterministic; do not
-   modify it on your own just to rotate URLs.
+6. **Use the rolling batch.** Default to
+   `node scripts/live-status.mjs --limit 500`. The selector prioritizes listings
+   that have never been checked, then unknown listings whose retry delay has
+   passed, then stale open and closed observations. It spreads each batch across
+   destination hosts. Run `--all` only after the maintainer explicitly approves a
+   full crawl. Do not raise concurrency, shorten timeouts, or remove retry delays.
 7. **Browser checks stay conservative too.** Use an available OpenCode browser tool
    (for example the configured `browse` MCP or Playwright MCP) only to read public
    page content that the script could not resolve. Navigate and extract compact
@@ -114,6 +115,9 @@ plainly.
 | `data/live-status-browser.json` | Latest browser batch input used for manual triage. |
 | `data/platform-inventory.json` | Final destination host counts from the latest script run. |
 | `scripts/live-status.mjs` | Rebuilds `url_map.json`, checks URLs, ranks observations, and merges into the overlay. |
+| `scripts/live-status-evidence.mjs` | Conservative page-text rules for browser and Scrapling fallback observations. |
+| `scripts/scrapling-fetch.py` | Plain Scrapling HTTP fallback with stealth headers and browser impersonation disabled. |
+| `scripts/requirements-livecheck.txt` | Pinned optional Python dependency for Scrapling fallback. |
 | `scripts/merge-browser-results.mjs` | Validates a browser batch and merges it with the same ranking rules. |
 | `lib/opportunity-data.ts` | Reads the dataset and joins live overlay entries at runtime by name and source. |
 | `app/api/opportunities/route.ts` | Returns opportunities and `liveCoverage` counts. |
@@ -152,10 +156,10 @@ first. Routine weekly maintenance only refreshes data and reports.
 
 ## PHASE 1 - AUTOMATED LIVE CHECK
 
-Run the pilot (50 URLs by default):
+Run the rolling batch (500 URLs by default):
 
 ```bash
-node scripts/live-status.mjs --limit 50
+node scripts/live-status.mjs --limit 500
 ```
 
 Run a full crawl only when the maintainer has approved it:
@@ -168,9 +172,22 @@ What the script does:
 
 - Rebuilds `data/url_map.json` from `opportunities.json` and the safe recovery
   overlay. Any index/fingerprint/name mismatch fails instead of guessing.
+- Selects up to 500 eligible URLs, prioritizing unseen listings and spreading
+  checks across destination hosts. Unknown observations are retried after
+  cause-based delays; open and closed observations are rechecked after their
+  freshness window.
 - Resolves redirects with concurrency 4, a 25-second timeout, three attempts, and
   backoff. It skips retries on Cloudflare challenges and honors `Retry-After` up to
   60 seconds.
+- On thin or JavaScript-shell HTTP 200 pages, tries Obscura without stealth or
+  proxy flags. On an initial timeout/network error or Obscura failure, it can use
+  Scrapling's plain HTTP fetcher. Both fallback layers require a listing-name
+  match and explicit open/closed wording; Apply buttons alone remain unknown.
+  HTTP 401, 403, and 429 responses are not escalated. Configure `OBSCURA_PATH`
+  and `SCRAPLING_PYTHON` when the executables are not on `PATH`.
+- Scrapling is optional. Install `scripts/requirements-livecheck.txt` into a local
+  Python virtual environment and set `SCRAPLING_PYTHON` to that environment's
+  interpreter. The application build does not require Python or either checker.
 - Uses official ATS adapters where recognized: Greenhouse, Lever, Ashby, Workable,
   SmartRecruiters, and Workday detail API with requisition ID check. Generic HTML is
   only classified `closed` on explicit closure phrases, never `open`.
@@ -342,10 +359,11 @@ plainly and report the counts.
 - [ ] Source-list statuses are never overwritten or presented as verified.
 - [ ] No applications submitted, accounts created, CAPTCHAs solved, or providers contacted.
 - [ ] No access-control bypass, stealth scraping, proxy rotation, or rate-limit evasion.
-- [ ] Default run used the 50-URL pilot unless a full crawl was explicitly approved.
+- [ ] Default run used the 500-URL rolling batch unless a full crawl was explicitly approved.
 - [ ] Weak or failed observations did not overwrite stronger prior evidence; `last_attempt` behavior is intact.
 - [ ] Browser entries passed `merge-browser-results.mjs` validation and cite explicit evidence for open or closed.
 - [ ] Overlay counts match and API `liveCoverage` confirms the site sees the update.
 - [ ] `npm run lint`, `npx tsc --noEmit`, and `npm run build` pass at the repository root.
+- [ ] `node --test scripts/live-status-queue.test.mjs scripts/live-status-evidence.test.mjs` passes.
 - [ ] Scratch files stay in `.agents/temp/`; ignored design docs remain untouched.
 - [ ] Final report lists remaining unknowns, blockers, and one next action.

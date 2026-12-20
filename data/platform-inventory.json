@@ -1,76 +1,377 @@
 {
-  "generated_at": "2026-12-19T07:42:14.141Z",
-  "sample_size": 50,
+  "generated_at": "2026-12-20T10:09:49.715Z",
+  "sample_size": 500,
   "note": "Final destination hosts observed in this run; not a judgment of whether a listing is open.",
   "platforms": [
     {
       "platform": "workday",
       "hosts": {
-        "cigna.wd5.myworkdayjobs.com": 1,
-        "gaig.wd1.myworkdayjobs.com": 2,
-        "vsp.wd1.myworkdayjobs.com": 1,
-        "covestro.wd3.myworkdayjobs.com": 1,
-        "entegris.wd1.myworkdayjobs.com": 1,
-        "axiomspace.wd5.myworkdayjobs.com": 1,
-        "campingworld.wd5.myworkdayjobs.com": 1,
-        "globalhr.wd5.myworkdayjobs.com": 1,
-        "ingredion.wd1.myworkdayjobs.com": 1,
-        "selinc.wd1.myworkdayjobs.com": 1,
-        "gdit.wd5.myworkdayjobs.com": 1,
-        "simonsfoundation.wd1.myworkdayjobs.com": 1,
-        "sallie-mae.wd5.myworkdayjobs.com": 1,
-        "hp.wd5.myworkdayjobs.com": 1
+        "visa.wd5.myworkdayjobs.com": 5,
+        "tepa.wd108.myworkdayjobs.com": 1,
+        "tmnas.wd5.myworkdayjobs.com": 1,
+        "proofpoint.wd5.myworkdayjobs.com": 4,
+        "ngc.wd1.myworkdayjobs.com": 3,
+        "moog.wd5.myworkdayjobs.com": 1,
+        "monolithicpower.wd12.myworkdayjobs.com": 1,
+        "learfield.wd5.myworkdayjobs.com": 1,
+        "kbi.wd5.myworkdayjobs.com": 2,
+        "copart.wd12.myworkdayjobs.com": 2,
+        "bostondynamics.wd1.myworkdayjobs.com": 1,
+        "trimble.wd1.myworkdayjobs.com": 1,
+        "takeda.wd502.myworkdayjobs.com": 3,
+        "globalhr.wd5.myworkdayjobs.com": 2,
+        "quickenloans.wd5.myworkdayjobs.com": 1,
+        "ptc.wd1.myworkdayjobs.com": 1,
+        "nwis.wd12.myworkdayjobs.com": 1,
+        "motorolasolutions.wd5.myworkdayjobs.com": 7,
+        "marmon.wd501.myworkdayjobs.com": 4,
+        "intuitivemachines.wd115.myworkdayjobs.com": 5,
+        "intel.wd1.myworkdayjobs.com": 3,
+        "humana.wd5.myworkdayjobs.com": 1,
+        "global.wd1.myworkdayjobs.com": 2,
+        "rideuta.wd12.myworkdayjobs.com": 1,
+        "tmobile.wd1.myworkdayjobs.com": 4,
+        "plains.wd1.myworkdayjobs.com": 1,
+        "uasys.wd5.myworkdayjobs.com": 1,
+        "salesforce.wd12.myworkdayjobs.com": 2,
+        "psu.wd1.myworkdayjobs.com": 1,
+        "nvidia.wd5.myworkdayjobs.com": 1,
+        "mtb.wd5.myworkdayjobs.com": 1,
+        "carmax.wd1.myworkdayjobs.com": 4,
+        "capitalone.wd12.myworkdayjobs.com": 8,
+        "caci.wd1.myworkdayjobs.com": 2,
+        "workday.wd5.myworkdayjobs.com": 1,
+        "rockwellautomation.wd1.myworkdayjobs.com": 1,
+        "parsons.wd5.myworkdayjobs.com": 1,
+        "mastercard.wd1.myworkdayjobs.com": 1,
+        "kla.wd1.myworkdayjobs.com": 2,
+        "invenergyllc.wd1.myworkdayjobs.com": 2,
+        "gdit.wd5.myworkdayjobs.com": 4,
+        "freddiemac.wd5.myworkdayjobs.com": 1,
+        "bloomberg.wd1.myworkdayjobs.com": 1,
+        "baxter.wd1.myworkdayjobs.com": 5,
+        "venerable.wd5.myworkdayjobs.com": 1,
+        "theclearinghouse.wd108.myworkdayjobs.com": 6,
+        "leidos.wd5.myworkdayjobs.com": 3,
+        "genpt.wd1.myworkdayjobs.com": 1,
+        "zebra.wd501.myworkdayjobs.com": 2,
+        "wgu.wd5.myworkdayjobs.com": 1,
+        "nc.wd108.myworkdayjobs.com": 2,
+        "menasha.wd12.myworkdayjobs.com": 2,
+        "formfactor.wd1.myworkdayjobs.com": 1,
+        "amfam.wd1.myworkdayjobs.com": 1,
+        "jci.wd5.myworkdayjobs.com": 1,
+        "hpe.wd5.myworkdayjobs.com": 1,
+        "ebi.wd5.myworkdayjobs.com": 1,
+        "draper.wd5.myworkdayjobs.com": 1,
+        "adobe.wd5.myworkdayjobs.com": 1,
+        "qtsdatacenters.wd5.myworkdayjobs.com": 1,
+        "aero.wd5.myworkdayjobs.com": 1,
+        "geico.wd1.myworkdayjobs.com": 1,
+        "fireflyspace.wd115.myworkdayjobs.com": 2,
+        "conocophillips.wd1.myworkdayjobs.com": 1,
+        "ulse.wd5.myworkdayjobs.com": 1,
+        "oclc.wd1.myworkdayjobs.com": 1
       },
-      "open": 0,
+      "open": 42,
       "closed": 0,
-      "unknown": 15,
-      "count": 15
-    },
-    {
-      "platform": "ashby",
-      "hosts": {
-        "jobs.ashbyhq.com": 3
-      },
-      "open": 3,
-      "closed": 0,
-      "unknown": 0,
-      "count": 3
-    },
-    {
-      "platform": "smartrecruiters",
-      "hosts": {
-        "jobs.smartrecruiters.com": 3
-      },
-      "open": 0,
-      "closed": 3,
-      "unknown": 0,
-      "count": 3
-    },
-    {
-      "platform": "go.vansh.nyc",
-      "hosts": {
-        "go.vansh.nyc": 2
-      },
-      "open": 0,
-      "closed": 0,
-      "unknown": 2,
-      "count": 2
+      "unknown": 89,
+      "count": 131
     },
     {
       "platform": "greenhouse",
       "hosts": {
-        "job-boards.greenhouse.io": 2
+        "job-boards.greenhouse.io": 49
       },
-      "open": 1,
+      "open": 49,
+      "closed": 0,
+      "unknown": 0,
+      "count": 49
+    },
+    {
+      "platform": "ashby",
+      "hosts": {
+        "jobs.ashbyhq.com": 28
+      },
+      "open": 27,
       "closed": 0,
       "unknown": 1,
-      "count": 2
+      "count": 28
+    },
+    {
+      "platform": "go.vansh.nyc",
+      "hosts": {
+        "go.vansh.nyc": 23
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 23,
+      "count": 23
     },
     {
       "platform": "icims",
       "hosts": {
-        "careers-divenergy.icims.com": 1,
-        "careers-ruralking.icims.com": 1
+        "careers-gdms.icims.com": 4,
+        "careers-berkley.icims.com": 1,
+        "careers-riversideresearch.icims.com": 1,
+        "careersen-mackenzieinvestments.icims.com": 3,
+        "jobs-tollbrothers.icims.com": 2,
+        "careers-ibts.icims.com": 1,
+        "studentcareers-jhuapl.icims.com": 2,
+        "uscareers-docusign.icims.com": 1,
+        "careers-pgworks.icims.com": 1,
+        "careers-iridium.icims.com": 1,
+        "careers-lowesfoods.icims.com": 1,
+        "careersus-shure.icims.com": 1,
+        "students-kpmgca.icims.com": 3,
+        "careers-kyfb.icims.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 23,
+      "count": 23
+    },
+    {
+      "platform": "atoz.amazon",
+      "hosts": {
+        "atoz.amazon": 16
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 16,
+      "count": 16
+    },
+    {
+      "platform": "edix.fa.us2.oraclecloud.com",
+      "hosts": {
+        "edix.fa.us2.oraclecloud.com": 12
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 12,
+      "count": 12
+    },
+    {
+      "platform": "jobs.jobvite.com",
+      "hosts": {
+        "jobs.jobvite.com": 11
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 11,
+      "count": 11
+    },
+    {
+      "platform": "recruiting2.ultipro.com",
+      "hosts": {
+        "recruiting2.ultipro.com": 9
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 9,
+      "count": 9
+    },
+    {
+      "platform": "lockheedmartin.eightfold.ai",
+      "hosts": {
+        "lockheedmartin.eightfold.ai": 8
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 8,
+      "count": 8
+    },
+    {
+      "platform": "smartrecruiters",
+      "hosts": {
+        "jobs.smartrecruiters.com": 8
+      },
+      "open": 8,
+      "closed": 0,
+      "unknown": 0,
+      "count": 8
+    },
+    {
+      "platform": "synopsys.avature.net",
+      "hosts": {
+        "synopsys.avature.net": 7
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 7,
+      "count": 7
+    },
+    {
+      "platform": "taleo",
+      "hosts": {
+        "daimler.taleo.net": 1,
+        "jea.taleo.net": 1,
+        "massanf.taleo.net": 1,
+        "phf.tbe.taleo.net": 1,
+        "textron.taleo.net": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 5,
+      "count": 5
+    },
+    {
+      "platform": "workable",
+      "hosts": {
+        "apply.workable.com": 5
+      },
+      "open": 5,
+      "closed": 0,
+      "unknown": 0,
+      "count": 5
+    },
+    {
+      "platform": "jobs.sw.siemens.com",
+      "hosts": {
+        "jobs.sw.siemens.com": 4
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 4,
+      "count": 4
+    },
+    {
+      "platform": "lever",
+      "hosts": {
+        "jobs.lever.co": 4
+      },
+      "open": 4,
+      "closed": 0,
+      "unknown": 0,
+      "count": 4
+    },
+    {
+      "platform": "lucidmotors.com",
+      "hosts": {
+        "lucidmotors.com": 4
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 4,
+      "count": 4
+    },
+    {
+      "platform": "recruiting.paylocity.com",
+      "hosts": {
+        "recruiting.paylocity.com": 4
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 4,
+      "count": 4
+    },
+    {
+      "platform": "recruiting.ultipro.com",
+      "hosts": {
+        "recruiting.ultipro.com": 4
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 4,
+      "count": 4
+    },
+    {
+      "platform": "successfactors",
+      "hosts": {
+        "career17.sapsf.com": 1,
+        "career4.successfactors.com": 2,
+        "career41.sapsf.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 4,
+      "count": 4
+    },
+    {
+      "platform": "career5.successfactors.eu",
+      "hosts": {
+        "career5.successfactors.eu": 3
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 3,
+      "count": 3
+    },
+    {
+      "platform": "janestreet.com",
+      "hosts": {
+        "janestreet.com": 3
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 3,
+      "count": 3
+    },
+    {
+      "platform": "jobs.ametek.com",
+      "hosts": {
+        "jobs.ametek.com": 3
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 3,
+      "count": 3
+    },
+    {
+      "platform": "jobs.atlascopcogroup.com",
+      "hosts": {
+        "jobs.atlascopcogroup.com": 3
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 3,
+      "count": 3
+    },
+    {
+      "platform": "jobs.paccar.com",
+      "hosts": {
+        "jobs.paccar.com": 3
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 3,
+      "count": 3
+    },
+    {
+      "platform": "jobs.scotiabank.com",
+      "hosts": {
+        "jobs.scotiabank.com": 3
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 3,
+      "count": 3
+    },
+    {
+      "platform": "microsoft",
+      "hosts": {
+        "apply.careers.microsoft.com": 2,
+        "careers.microsoft.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 3,
+      "count": 3
+    },
+    {
+      "platform": "sephora.eightfold.ai",
+      "hosts": {
+        "sephora.eightfold.ai": 3
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 3,
+      "count": 3
+    },
+    {
+      "platform": "amazon",
+      "hosts": {
+        "amazon.jobs": 2
       },
       "open": 0,
       "closed": 0,
@@ -78,79 +379,149 @@
       "count": 2
     },
     {
-      "platform": "8vc.com",
+      "platform": "careers.skyworksinc.com",
       "hosts": {
-        "8vc.com": 1
+        "careers.skyworksinc.com": 2
       },
       "open": 0,
       "closed": 0,
-      "unknown": 1,
-      "count": 1
+      "unknown": 2,
+      "count": 2
     },
     {
-      "platform": "bellingcat.com",
+      "platform": "cohnreznick.tal.net",
       "hosts": {
-        "bellingcat.com": 1
+        "cohnreznick.tal.net": 2
       },
       "open": 0,
       "closed": 0,
-      "unknown": 1,
-      "count": 1
+      "unknown": 2,
+      "count": 2
     },
     {
-      "platform": "capitalone.eightfold.ai",
+      "platform": "corcept.com",
       "hosts": {
-        "capitalone.eightfold.ai": 1
+        "corcept.com": 2
       },
       "open": 0,
       "closed": 0,
-      "unknown": 1,
-      "count": 1
+      "unknown": 2,
+      "count": 2
     },
     {
-      "platform": "careers.qualcomm.com",
+      "platform": "dfx5hq.bamboohr.com",
       "hosts": {
-        "careers.qualcomm.com": 1
+        "dfx5hq.bamboohr.com": 2
       },
       "open": 0,
       "closed": 0,
-      "unknown": 1,
-      "count": 1
+      "unknown": 2,
+      "count": 2
     },
     {
-      "platform": "iadugs.fa.ocs.oraclecloud.com",
+      "platform": "ericsson.eightfold.ai",
       "hosts": {
-        "iadugs.fa.ocs.oraclecloud.com": 1
+        "ericsson.eightfold.ai": 2
       },
       "open": 0,
       "closed": 0,
-      "unknown": 1,
-      "count": 1
+      "unknown": 2,
+      "count": 2
     },
     {
-      "platform": "ibm.com",
+      "platform": "fa-exvu-saasfaprod1.fa.ocs.oraclecloud.com",
       "hosts": {
-        "ibm.com": 1
+        "fa-exvu-saasfaprod1.fa.ocs.oraclecloud.com": 2
       },
       "open": 0,
       "closed": 0,
-      "unknown": 1,
-      "count": 1
+      "unknown": 2,
+      "count": 2
     },
     {
-      "platform": "inroads.org",
+      "platform": "impactlabs.io",
       "hosts": {
-        "inroads.org": 1
+        "impactlabs.io": 2
       },
       "open": 0,
       "closed": 0,
-      "unknown": 1,
-      "count": 1
+      "unknown": 2,
+      "count": 2
     },
     {
       "platform": "internal-careers.allianz.com",
       "hosts": {
-        "internal-careers.allianz.com": 1
+        "internal-careers.allianz.com": 2
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 2,
+      "count": 2
+    },
+    {
+      "platform": "jobs.dover.com",
+      "hosts": {
+        "jobs.dover.com": 2
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 2,
+      "count": 2
+    },
+    {
+      "platform": "jobs.workable.com",
+      "hosts": {
+        "jobs.workable.com": 2
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 2,
+      "count": 2
+    },
+    {
+      "platform": "lifeattiktok.com",
+      "hosts": {
+        "lifeattiktok.com": 2
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 2,
+      "count": 2
+    },
+    {
+      "platform": "passivelogic.teamtailor.com",
+      "hosts": {
+        "passivelogic.teamtailor.com": 2
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 2,
+      "count": 2
+    },
+    {
+      "platform": "paycomonline.net",
+      "hosts": {
+        "paycomonline.net": 2
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 2,
+      "count": 2
+    },
+    {
+      "platform": "uop.avature.net",
+      "hosts": {
+        "uop.avature.net": 2
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 2,
+      "count": 2
+    },
+    {
+      "platform": "alayacare.com",
+      "hosts": {
+        "alayacare.com": 1
       },
       "open": 0,
       "closed": 0,
@@ -158,9 +529,9 @@
       "count": 1
     },
     {
-      "platform": "jobs.jobvite.com",
+      "platform": "asana.com",
       "hosts": {
-        "jobs.jobvite.com": 1
+        "asana.com": 1
       },
       "open": 0,
       "closed": 0,
@@ -168,19 +539,549 @@
       "count": 1
     },
     {
-      "platform": "jobs.l3harris.com",
+      "platform": "ascendlearning.jobs.hr.cloud.sap",
       "hosts": {
-        "jobs.l3harris.com": 1
+        "ascendlearning.jobs.hr.cloud.sap": 1
       },
       "open": 0,
-      "closed": 1,
-      "unknown": 0,
+      "closed": 0,
+      "unknown": 1,
       "count": 1
     },
     {
-      "platform": "jobs.nvidia.com",
+      "platform": "bloomberg.com",
       "hosts": {
-        "jobs.nvidia.com": 1
+        "bloomberg.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "bnsf.jobs2web.com",
+      "hosts": {
+        "bnsf.jobs2web.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "bostonscientific.eightfold.ai",
+      "hosts": {
+        "bostonscientific.eightfold.ai": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "campus.deshaw.com",
+      "hosts": {
+        "campus.deshaw.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "career2.successfactors.eu",
+      "hosts": {
+        "career2.successfactors.eu": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "career55.sapsf.eu",
+      "hosts": {
+        "career55.sapsf.eu": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "careers-americas.hyundai.com",
+      "hosts": {
+        "careers-americas.hyundai.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "careers-crocsinc.jobs.hr.cloud.sap",
+      "hosts": {
+        "careers-crocsinc.jobs.hr.cloud.sap": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "careers.amtrak.com",
+      "hosts": {
+        "careers.amtrak.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "careers.arthrex.com",
+      "hosts": {
+        "careers.arthrex.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "careers.deloitte.ca",
+      "hosts": {
+        "careers.deloitte.ca": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "careers.dominionenergy.com",
+      "hosts": {
+        "careers.dominionenergy.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "careers.roblox.com",
+      "hosts": {
+        "careers.roblox.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "careers.sig.com",
+      "hosts": {
+        "careers.sig.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "careers.withwaymo.com",
+      "hosts": {
+        "careers.withwaymo.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "citadel.com",
+      "hosts": {
+        "citadel.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "code2040.org",
+      "hosts": {
+        "code2040.org": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "codepath.org",
+      "hosts": {
+        "codepath.org": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "codingitforward.com",
+      "hosts": {
+        "codingitforward.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "connellypartners.bamboohr.com",
+      "hosts": {
+        "connellypartners.bamboohr.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "corningjobs.corning.com",
+      "hosts": {
+        "corningjobs.corning.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "devrel.keploy.io",
+      "hosts": {
+        "devrel.keploy.io": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "disneycareers.com",
+      "hosts": {
+        "disneycareers.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "ea.gr8people.com",
+      "hosts": {
+        "ea.gr8people.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "eaton.eightfold.ai",
+      "hosts": {
+        "eaton.eightfold.ai": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "egsd.fa.us2.oraclecloud.com",
+      "hosts": {
+        "egsd.fa.us2.oraclecloud.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "elhe.fa.us8.oraclecloud.com",
+      "hosts": {
+        "elhe.fa.us8.oraclecloud.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "eljs.fa.us2.oraclecloud.com",
+      "hosts": {
+        "eljs.fa.us2.oraclecloud.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "elvp.fa.us2.oraclecloud.com",
+      "hosts": {
+        "elvp.fa.us2.oraclecloud.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "emit.fa.ca3.oraclecloud.com",
+      "hosts": {
+        "emit.fa.ca3.oraclecloud.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "emmabowenfoundation.org",
+      "hosts": {
+        "emmabowenfoundation.org": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "epej.fa.us2.oraclecloud.com",
+      "hosts": {
+        "epej.fa.us2.oraclecloud.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "ewvl.fa.us8.oraclecloud.com",
+      "hosts": {
+        "ewvl.fa.us8.oraclecloud.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "extantaero.bamboohr.com",
+      "hosts": {
+        "extantaero.bamboohr.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "extern.com",
+      "hosts": {
+        "extern.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "fa-ewkd-saasfaprod1.fa.ocs.oraclecloud.com",
+      "hosts": {
+        "fa-ewkd-saasfaprod1.fa.ocs.oraclecloud.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "fa-exhh-saasfaprod1.fa.ocs.oraclecloud.com",
+      "hosts": {
+        "fa-exhh-saasfaprod1.fa.ocs.oraclecloud.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "fellowship.keploy.io",
+      "hosts": {
+        "fellowship.keploy.io": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "fellowship.mlh.com",
+      "hosts": {
+        "fellowship.mlh.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "gem.com",
+      "hosts": {
+        "gem.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "hackdiversity.com",
+      "hosts": {
+        "hackdiversity.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "hdjq.fa.us2.oraclecloud.com",
+      "hosts": {
+        "hdjq.fa.us2.oraclecloud.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "hdr.referrals.selectminds.com",
+      "hosts": {
+        "hdr.referrals.selectminds.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "headstartfellowship.com",
+      "hosts": {
+        "headstartfellowship.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "hudsonrivertrading.com",
+      "hosts": {
+        "hudsonrivertrading.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "ibqbjb.fa.ocs.oraclecloud.com",
+      "hosts": {
+        "ibqbjb.fa.ocs.oraclecloud.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "ibwujb.fa.ocs.oraclecloud.com",
+      "hosts": {
+        "ibwujb.fa.ocs.oraclecloud.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "idtus.pinpointhq.com",
+      "hosts": {
+        "idtus.pinpointhq.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "info.codepath.org",
+      "hosts": {
+        "info.codepath.org": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "investure.bamboohr.com",
+      "hosts": {
+        "investure.bamboohr.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "jobs.arup.com",
+      "hosts": {
+        "jobs.arup.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "jobs.bombardier.com",
+      "hosts": {
+        "jobs.bombardier.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "jobs.siemens.com",
+      "hosts": {
+        "jobs.siemens.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "jobs.uber.com",
+      "hosts": {
+        "jobs.uber.com": 1
       },
       "open": 0,
       "closed": 0,
@@ -198,9 +1099,9 @@
       "count": 1
     },
     {
-      "platform": "kiewitcareers.kiewit.com",
+      "platform": "joinbytedance.com",
       "hosts": {
-        "kiewitcareers.kiewit.com": 1
+        "joinbytedance.com": 1
       },
       "open": 0,
       "closed": 0,
@@ -208,29 +1109,209 @@
       "count": 1
     },
     {
-      "platform": "lever",
+      "platform": "jpmorganchase.com",
       "hosts": {
-        "jobs.lever.co": 1
+        "jpmorganchase.com": 1
       },
       "open": 0,
-      "closed": 1,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "koch.avature.net",
+      "hosts": {
+        "koch.avature.net": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "komatsu.jobs",
+      "hosts": {
+        "komatsu.jobs": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "lucasjamestalent.zohorecruit.com",
+      "hosts": {
+        "lucasjamestalent.zohorecruit.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "nasa.gov",
+      "hosts": {
+        "nasa.gov": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "neboagency.applytojob.com",
+      "hosts": {
+        "neboagency.applytojob.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "netjets.jobs.hr.cloud.sap",
+      "hosts": {
+        "netjets.jobs.hr.cloud.sap": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "newtechnologists.com",
+      "hosts": {
+        "newtechnologists.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "nvidia.eightfold.ai",
+      "hosts": {
+        "nvidia.eightfold.ai": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "outreachy.org",
+      "hosts": {
+        "outreachy.org": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "pinterestcareers.com",
+      "hosts": {
+        "pinterestcareers.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "recruitingbypaycor.com",
+      "hosts": {
+        "recruitingbypaycor.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "revmed.com",
+      "hosts": {
+        "revmed.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "rubrik.com",
+      "hosts": {
+        "rubrik.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "seagatecareers.com",
+      "hosts": {
+        "seagatecareers.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "statesdgovt.hireclick.com",
+      "hosts": {
+        "statesdgovt.hireclick.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "summerofcode.withgoogle.com",
+      "hosts": {
+        "summerofcode.withgoogle.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "support.codepath.org",
+      "hosts": {
+        "support.codepath.org": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "tampainternationalforestproductsllc.applytojob.com",
+      "hosts": {
+        "tampainternationalforestproductsllc.applytojob.com": 1
+      },
+      "open": 0,
+      "closed": 0,
+      "unknown": 1,
+      "count": 1
+    },
+    {
+      "platform": "tech.seo-usa.org",
+      "hosts": {
+        "tech.seo-usa.org": 1
+      },
+      "open": 1,
+      "closed": 0,
       "unknown": 0,
       "count": 1
     },
     {
-      "platform": "lifeattiktok.com",
+      "platform": "theforage.com",
       "hosts": {
-        "lifeattiktok.com": 1
-      },
-      "open": 0,
-      "closed": 1,
-      "unknown": 0,
-      "count": 1
-    },
-    {
-      "platform": "lyft.com",
-      "hosts": {
-        "lyft.com": 1
+        "theforage.com": 1
       },
       "open": 0,
       "closed": 0,
@@ -238,9 +1319,9 @@
       "count": 1
     },
     {
-      "platform": "microsoft",
+      "platform": "twosigma.com",
       "hosts": {
-        "careers.microsoft.com": 1
+        "twosigma.com": 1
       },
       "open": 0,
       "closed": 0,
@@ -248,9 +1329,9 @@
       "count": 1
     },
     {
-      "platform": "neo.com",
+      "platform": "ue.org",
       "hosts": {
-        "neo.com": 1
+        "ue.org": 1
       },
       "open": 0,
       "closed": 0,
@@ -258,9 +1339,9 @@
       "count": 1
     },
     {
-      "platform": "notablecap.com",
+      "platform": "vikingforestproductsllc.applytojob.com",
       "hosts": {
-        "notablecap.com": 1
+        "vikingforestproductsllc.applytojob.com": 1
       },
       "open": 0,
       "closed": 0,
@@ -268,9 +1349,9 @@
       "count": 1
     },
     {
-      "platform": "smule.bamboohr.com",
+      "platform": "vtindustries.rec.pro.ukg.net",
       "hosts": {
-        "smule.bamboohr.com": 1
+        "vtindustries.rec.pro.ukg.net": 1
       },
       "open": 0,
       "closed": 0,
@@ -278,9 +1359,9 @@
       "count": 1
     },
     {
-      "platform": "spacedynamicslaboratory.applytojob.com",
+      "platform": "wd1.myworkdaysite.com",
       "hosts": {
-        "spacedynamicslaboratory.applytojob.com": 1
+        "wd1.myworkdaysite.com": 1
       },
       "open": 0,
       "closed": 0,
@@ -288,9 +1369,9 @@
       "count": 1
     },
     {
-      "platform": "successfactors",
+      "platform": "xscapephotonics.com",
       "hosts": {
-        "career8.successfactors.com": 1
+        "xscapephotonics.com": 1
       },
       "open": 0,
       "closed": 0,
@@ -298,9 +1379,9 @@
       "count": 1
     },
     {
-      "platform": "yearup.org",
+      "platform": "zotecpartners.applytojob.com",
       "hosts": {
-        "yearup.org": 1
+        "zotecpartners.applytojob.com": 1
       },
       "open": 0,
       "closed": 0,
