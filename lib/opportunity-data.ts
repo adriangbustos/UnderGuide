@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-const DATA_DIR = path.join(process.cwd(), "..", "data");
+const DATA_DIR = path.join(process.cwd(), "data");
 
 function readDataJson<T>(name: string, fallback: T): T {
   try {
@@ -11,7 +11,7 @@ function readDataJson<T>(name: string, fallback: T): T {
   }
 }
 
-// Read at runtime: the dataset lives outside the Next.js root, which Turbopack won't resolve on import.
+// Read at runtime; outputFileTracingIncludes in next.config.ts keeps these files in server bundles.
 const dataset: Omit<
   OpportunityRecord,
   "id" | "types" | "statusKind" | "faang" | "deadline" | "opening" | "resolved_url" | "liveCheck"

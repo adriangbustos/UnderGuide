@@ -115,11 +115,11 @@ plainly.
 | `data/platform-inventory.json` | Final destination host counts from the latest script run. |
 | `scripts/live-status.mjs` | Rebuilds `url_map.json`, checks URLs, ranks observations, and merges into the overlay. |
 | `scripts/merge-browser-results.mjs` | Validates a browser batch and merges it with the same ranking rules. |
-| `web/lib/opportunity-data.ts` | Reads the dataset and joins live overlay entries at runtime by name and source. |
-| `web/app/api/opportunities/route.ts` | Returns opportunities and `liveCoverage` counts. |
-| `web/components/browser.tsx` | UnderGuide UI; status chips are icon-only with text in aria-label and tooltip. |
-| `web/AGENTS.md` | Next.js version rule: read relevant guides in `web/node_modules/next/dist/docs/` before editing web code. |
-| `PRODUCT.md`, `DESIGN.md`, `.impeccable/`, `web/CLAUDE.md` | Ignored local design notes. Do not edit or commit them. |
+| `lib/opportunity-data.ts` | Reads the dataset and joins live overlay entries at runtime by name and source. |
+| `app/api/opportunities/route.ts` | Returns opportunities and `liveCoverage` counts. |
+| `components/browser.tsx` | UnderGuide UI; status chips are icon-only with text in aria-label and tooltip. |
+| `AGENTS.md` | Next.js version rule: read relevant guides in `node_modules/next/dist/docs/` before editing site code. |
+| `PRODUCT.md`, `DESIGN.md`, `.impeccable/`, `CLAUDE.md` | Ignored local design notes. Do not edit or commit them. |
 
 If a task requires changing the checker or site code, stop and ask the maintainer
 first. Routine weekly maintenance only refreshes data and reports.
@@ -280,7 +280,7 @@ to close the gap.
    git diff -- data/opportunities.json data/url_recovery_overlay.json
    ```
    The diff must be empty.
-3. Validate the web app from `web/`:
+3. Validate the app from the repository root:
    ```bash
    npm run lint
    npx tsc --noEmit
@@ -346,6 +346,6 @@ plainly and report the counts.
 - [ ] Weak or failed observations did not overwrite stronger prior evidence; `last_attempt` behavior is intact.
 - [ ] Browser entries passed `merge-browser-results.mjs` validation and cite explicit evidence for open or closed.
 - [ ] Overlay counts match and API `liveCoverage` confirms the site sees the update.
-- [ ] `npm run lint`, `npx tsc --noEmit`, and `npm run build` pass in `web/`.
+- [ ] `npm run lint`, `npx tsc --noEmit`, and `npm run build` pass at the repository root.
 - [ ] Scratch files stay in `.agents/temp/`; ignored design docs remain untouched.
 - [ ] Final report lists remaining unknowns, blockers, and one next action.
