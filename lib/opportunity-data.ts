@@ -154,11 +154,6 @@ export const liveCoverage: LiveCoverage = opportunities.reduce(
   { checked: 0, open: 0, closed: 0, unknown: 0 },
 );
 
-export const typeFacets = TYPE_ORDER.map((name) => ({
-  name,
-  count: opportunities.filter((item) => item.types.includes(name)).length,
-}));
-
 export const dateCoverage = {
   deadlines: opportunities.filter((item) => item.deadline !== null).length,
   openings: opportunities.filter((item) => item.opening !== null).length,

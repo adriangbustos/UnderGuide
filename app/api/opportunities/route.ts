@@ -1,4 +1,4 @@
-import { dateCoverage, liveCoverage, opportunities, typeFacets } from "@/lib/opportunity-data";
+import { TYPE_ORDER, dateCoverage, liveCoverage, opportunities } from "@/lib/opportunity-data";
 
 const careers = [...new Set(opportunities.flatMap((item) => item.career))]
   .filter(Boolean)
@@ -25,9 +25,9 @@ export function GET(request: Request) {
   const requestedLimit = Number.parseInt(params.get("limit") ?? "40", 10) || 40;
   const limit = Math.min(100, Math.max(1, requestedLimit));
 
-  const filtered = opportunities.filter((item) => {
+  function matchesFilters(item: (typeof opportunities)[number], includeType: boolean) {
     if (career && !item.career.includes(career)) return false;
-    if (type && !item.types.includes(type)) return false;
+    if (includeType && type && !item.types.includes(type)) return false;
     if (eligibility && !item.tags.some((tag) => tag.toLowerCase() === eligibility)) return false;
     if (!query) return true;
     return [
@@ -40,7 +40,15 @@ export function GET(request: Request) {
       ...item.tags,
       ...item.career,
     ].some((field) => field.toLocaleLowerCase().includes(query));
-  });
+  }
+
+  // Type counts follow search, career, and class year; keep every type visible while one is selected.
+  const facetBase = opportunities.filter((item) => matchesFilters(item, false));
+  const filtered = opportunities.filter((item) => matchesFilters(item, true));
+  const typeFacets = TYPE_ORDER.map((name) => ({
+    name,
+    count: facetBase.filter((item) => item.types.includes(name)).length,
+  }));
 
   // Sorts read only source-stated status and dates; listings without a date stay last in either direction.
   const sorted = [...filtered];
