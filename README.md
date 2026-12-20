@@ -24,64 +24,10 @@ UnderGuide helps college freshmen and sophomores find internships, research role
 ## Features
 
 - **Search across listings:** Query roles, organizations, careers, locations, and tags from one search bar.
-- **Filter rail:** Narrow results by opportunity type, career area, and class year (Freshman or Sophomore).
-- **Sorting and paging:** Sort by open status, closing date, opening date, or FAANG companies in either direction, and load more results as needed.
+- **Filter checklists:** Select any combination of opportunity types and career areas with checkboxes in the left rail.
+- **Sorting and class year:** Sort by open status, closing date, opening date, or FAANG companies in either direction. Freshman and Sophomore checkboxes sit next to the Sort controls, type counts follow the active filters, and results load more as needed.
 - **Detail panel:** Review the description, fields derived from source tags, source-stated status and dates, timing, location, tags, source list, and outbound link.
 - **Uncertainty kept visible:** Eligibility, status, and dates stay labeled as source-stated or not independently verified. Listings are not presented as provider-confirmed.
-
-## Data
-
-- `data/opportunities.json` holds the merged 4,415-record dataset.
-- `data/url_map.json` maps records to resolved outbound URLs.
-- `data/` also contains supporting JSON files used by the API and maintenance scripts.
-- `WEEKLY_MAINTENANCE_PROMPT.md` documents the recurring data maintenance workflow.
-
-## Tech Stack
-
-| Technology | Purpose |
-| --- | --- |
-| Next.js 16 (App Router) | Page rendering, API route, and production build |
-| React 19 | Interactive opportunity browser |
-| TypeScript 5 | Type safety |
-| Lucide React | Status and navigation icons |
-| Netlify | Continuous deployment from GitHub |
-
-## Local Development
-
-Requires Node.js 22 to match the Netlify build environment.
-
-```bash
-npm install
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) to view the site.
-
-```bash
-npm run lint
-npx tsc --noEmit
-npm run build
-npm run start
-```
-
-## Project Structure
-
-| Path | Purpose |
-| --- | --- |
-| `app/` | Next.js App Router page, layout, and `/api/opportunities` route |
-| `components/browser.tsx` | Search, filters, results list, and detail panel |
-| `lib/opportunity-data.ts` | Loads the dataset and joins URL and overlay data |
-| `data/` | Opportunity dataset and supporting JSON files |
-| `scripts/` | Maintenance scripts for URL mapping and overlay updates |
-| `public/readme/` | README screenshot |
-| `netlify.toml` | Netlify build command, publish directory, and Node version |
-| `next.config.ts` | Next.js config and server trace includes for data files |
-
-## Deployment
-
-Netlify builds `main` with `netlify.toml`: `npm run build`, publish directory `.next`, Node 22. `outputFileTracingIncludes` in `next.config.ts` keeps the JSON data files in the server bundle for `/api/opportunities`.
-
-Site: [https://underguide.netlify.app/](https://underguide.netlify.app/)
 
 ## Contributing
 

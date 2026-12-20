@@ -16,9 +16,9 @@ function byDate(a: number | null, b: number | null, direction: number) {
 export function GET(request: Request) {
   const params = new URL(request.url).searchParams;
   const query = (params.get("q") ?? "").trim().toLocaleLowerCase();
-  const career = params.get("career") ?? "";
-  const eligibility = params.get("eligibility") ?? "";
-  const type = params.get("type") ?? "";
+  const careerFilters = params.getAll("career").map((value) => value.trim()).filter(Boolean);
+  const eligibilityFilters = params.getAll("eligibility").map((value) => value.trim().toLocaleLowerCase()).filter(Boolean);
+  const typeFilters = params.getAll("type").map((value) => value.trim()).filter(Boolean);
   const sort = params.get("sort") ?? "";
   const direction = params.get("order") === "desc" ? -1 : 1;
   const offset = Math.max(0, Number.parseInt(params.get("offset") ?? "0", 10) || 0);
@@ -26,9 +26,9 @@ export function GET(request: Request) {
   const limit = Math.min(100, Math.max(1, requestedLimit));
 
   function matchesFilters(item: (typeof opportunities)[number], includeType: boolean) {
-    if (career && !item.career.includes(career)) return false;
-    if (includeType && type && !item.types.includes(type)) return false;
-    if (eligibility && !item.tags.some((tag) => tag.toLowerCase() === eligibility)) return false;
+    if (careerFilters.length && !careerFilters.some((filter) => item.career.includes(filter))) return false;
+    if (includeType && typeFilters.length && !typeFilters.some((filter) => item.types.includes(filter))) return false;
+    if (eligibilityFilters.length && !eligibilityFilters.some((filter) => item.tags.some((tag) => tag.toLowerCase() === filter))) return false;
     if (!query) return true;
     return [
       item.name,

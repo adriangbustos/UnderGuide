@@ -9,9 +9,9 @@ const PAGE_SIZE = 40;
 
 export function Browser() {
   const [query, setQuery] = useState("");
-  const [career, setCareer] = useState("");
-  const [eligibility, setEligibility] = useState("");
-  const [type, setType] = useState("");
+  const [careers, setCareers] = useState<string[]>([]);
+  const [eligibilities, setEligibilities] = useState<string[]>([]);
+  const [types, setTypes] = useState<string[]>([]);
   const [sort, setSort] = useState("");
   const [order, setOrder] = useState("asc");
   const [results, setResults] = useState<OpportunityResults | null>(null);
@@ -31,14 +31,14 @@ export function Browser() {
       try {
         const params = new URLSearchParams({
           q: query.trim(),
-          career,
-          eligibility,
-          type,
           sort,
           order,
           offset: String(page * PAGE_SIZE),
           limit: String(PAGE_SIZE),
         });
+        for (const value of careers) params.append("career", value);
+        for (const value of eligibilities) params.append("eligibility", value);
+        for (const value of types) params.append("type", value);
         const response = await fetch(`/api/opportunities?${params}`, {
           signal: controller.signal,
         });
@@ -68,11 +68,16 @@ export function Browser() {
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [query, career, eligibility, type, sort, order, page, reload]);
+  }, [query, careers, eligibilities, types, sort, order, page, reload]);
 
   function updateFilter(setter: (value: string) => void, value: string) {
     setPage(0);
     setter(value);
+  }
+
+  function toggleFilter(value: string, active: string[], setActive: (next: string[]) => void) {
+    setPage(0);
+    setActive(active.includes(value) ? active.filter((item) => item !== value) : [...active, value]);
   }
 
   function selectOpportunity(item: OpportunityRecord) {
@@ -120,31 +125,34 @@ export function Browser() {
         <aside className="filter-rail" aria-label="Opportunity filters">
           <div className="rail-title-row">
             <h2>Refine results</h2>
-            {(career || eligibility || type) && (
+            {(careers.length > 0 || eligibilities.length > 0 || types.length > 0) && (
               <button className="text-button" onClick={() => {
-                setCareer(""); setEligibility(""); setType(""); setPage(0);
+                setCareers([]); setEligibilities([]); setTypes([]); setPage(0);
               }}>Clear</button>
             )}
           </div>
           <FilterGroup label="Type">
-            <FilterButton active={!type} onClick={() => updateFilter(setType, "")}>All types</FilterButton>
             {results?.types.map((item) => (
-              <FilterButton key={item.name} active={type === item.name} onClick={() => updateFilter(setType, item.name)}>
+              <CheckOption
+                key={item.name}
+                checked={types.includes(item.name)}
+                onChange={() => toggleFilter(item.name, types, setTypes)}
+              >
                 {item.name} ({item.count.toLocaleString()})
-              </FilterButton>
+              </CheckOption>
             ))}
             <p className="filter-note">Derived from source tags and titles; not a guarantee.</p>
           </FilterGroup>
           <FilterGroup label="Career">
-            <FilterButton active={!career} onClick={() => updateFilter(setCareer, "")}>All careers</FilterButton>
             {results?.careers.map((item) => (
-              <FilterButton key={item} active={career === item} onClick={() => updateFilter(setCareer, item)}>{item}</FilterButton>
+              <CheckOption
+                key={item}
+                checked={careers.includes(item)}
+                onChange={() => toggleFilter(item, careers, setCareers)}
+              >
+                {item}
+              </CheckOption>
             ))}
-          </FilterGroup>
-          <FilterGroup label="Year">
-            <FilterButton active={eligibility === "freshman"} onClick={() => updateFilter(setEligibility, eligibility === "freshman" ? "" : "freshman")}>Freshman</FilterButton>
-            <FilterButton active={eligibility === "sophomore"} onClick={() => updateFilter(setEligibility, eligibility === "sophomore" ? "" : "sophomore")}>Sophomore</FilterButton>
-            <p className="filter-note">Based on source tags; not an eligibility guarantee.</p>
           </FilterGroup>
         </aside>
 
@@ -170,6 +178,23 @@ export function Browser() {
                 <button type="button" aria-pressed={order === "asc"} onClick={() => updateFilter(setOrder, "asc")}>Ascending</button>
                 <button type="button" aria-pressed={order === "desc"} onClick={() => updateFilter(setOrder, "desc")}>Descending</button>
               </div>
+              <div className="toolbar-checks" role="group" aria-label="Class year">
+                <span className="toolbar-label">Year</span>
+                <div className="check-list">
+                  <CheckOption
+                    checked={eligibilities.includes("freshman")}
+                    onChange={() => toggleFilter("freshman", eligibilities, setEligibilities)}
+                  >
+                    Freshman
+                  </CheckOption>
+                  <CheckOption
+                    checked={eligibilities.includes("sophomore")}
+                    onChange={() => toggleFilter("sophomore", eligibilities, setEligibilities)}
+                  >
+                    Sophomore
+                  </CheckOption>
+                </div>
+              </div>
               <p className="toolbar-note">
                 {results
                   ? `Source-stated deadlines: ${results.dateCoverage.deadlines}; opening dates: ${results.dateCoverage.openings}. Status and dates are not verified.`
@@ -193,7 +218,7 @@ export function Browser() {
               <strong>No opportunities match these filters.</strong>
               <p>Try a broader search or clear a filter to see more source entries.</p>
               <button className="button-soft" onClick={() => {
-                setQuery(""); setCareer(""); setEligibility(""); setType(""); setPage(0);
+                setQuery(""); setCareers([]); setEligibilities([]); setTypes([]); setPage(0);
               }}>Clear filters</button>
             </div>
           ) : (
@@ -346,8 +371,13 @@ function FilterGroup({ label, children }: { label: string; children: React.React
   return <div className="filter-group"><h3>{label}</h3><div className="filter-options">{children}</div></div>;
 }
 
-function FilterButton({ active, disabled, onClick, children }: { active: boolean; disabled?: boolean; onClick: () => void; children: React.ReactNode }) {
-  return <button className={`filter-option${active ? " active" : ""}`} aria-pressed={active} disabled={disabled} onClick={onClick}>{children}</button>;
+function CheckOption({ checked, onChange, children }: { checked: boolean; onChange: () => void; children: React.ReactNode }) {
+  return (
+    <label className={`check-option${checked ? " checked" : ""}`}>
+      <input type="checkbox" checked={checked} onChange={onChange} />
+      <span>{children}</span>
+    </label>
+  );
 }
 
 function SearchIcon() {

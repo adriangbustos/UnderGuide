@@ -125,23 +125,24 @@ button { color: inherit; }
 .text-button { border: 0; background: none; padding: 4px; color: var(--link); cursor: pointer; font-size: 12px; font-weight: 600; }
 .filter-group { margin-top: 24px; }
 .filter-group h3 { margin: 0 0 8px; color: var(--ash); font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
-.filter-options { display: grid; gap: 3px; }
-.filter-option {
-  min-height: 38px;
-  border: 0;
+.filter-options { display: grid; gap: 2px; }
+.check-list { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.check-option {
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   border-radius: 999px;
-  background: transparent;
-  padding: 8px 12px;
+  padding: 5px 8px;
   color: var(--mute);
-  text-align: left;
   cursor: pointer;
   font-size: 12px;
   line-height: 1.35;
   transition: background 150ms ease, color 150ms ease;
 }
-.filter-option:hover { background: var(--soft); color: var(--ink); }
-.filter-option.active { background: var(--cobalt); color: #fff; }
-.filter-option:focus-visible { outline-offset: 1px; }
+.check-option:hover { background: var(--soft); color: var(--ink); }
+.check-option.checked { color: var(--ink); font-weight: 600; }
+.check-option input { width: 15px; height: 15px; flex: 0 0 auto; margin: 0; accent-color: var(--cobalt); cursor: pointer; }
 .filter-note { margin: 6px 10px 0; color: var(--ash); font-size: 11px; line-height: 1.45; }
 
 .results-panel { min-width: 0; padding: 26px 20px 32px; border-right: 1px solid var(--hairline); }
@@ -176,6 +177,11 @@ button { color: inherit; }
 .direction-group button + button { border-left: 1px solid var(--hairline); }
 .direction-group button:hover { background: var(--soft); }
 .direction-group button[aria-pressed="true"] { background: var(--cobalt); color: #fff; }
+.toolbar-checks { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--ash); font-size: 11px; }
+.toolbar-label { color: var(--ash); font-size: 11px; }
+.toolbar-checks .check-list { gap: 4px; }
+.toolbar-checks .check-option { min-height: 36px; border: 1px solid var(--hairline); border-radius: 999px; background: #fff; padding: 0 11px; }
+.toolbar-checks .check-option.checked { border-color: var(--cobalt); background: var(--soft); }
 .toolbar-note { flex: 1 0 100%; margin: 0; color: var(--ash); font-size: 11px; line-height: 1.45; }
 .result-list { border-top: 1px solid var(--hairline); }
 .result-row {
@@ -319,8 +325,8 @@ button { color: inherit; }
   .filter-group { margin-top: 12px; }
   .filter-group h3 { margin-bottom: 5px; }
   .filter-options { display: flex; gap: 6px; overflow-x: auto; padding: 2px 1px 5px; scrollbar-width: thin; }
-  .filter-option { min-height: 40px; flex: 0 0 auto; border: 1px solid var(--hairline); padding: 8px 13px; white-space: nowrap; }
-  .filter-option.active { border-color: var(--cobalt); }
+  .check-option { min-height: 40px; flex: 0 0 auto; border: 1px solid var(--hairline); padding: 8px 13px; white-space: nowrap; }
+  .check-option.checked { border-color: var(--cobalt); background: var(--soft); }
   .filter-note { flex: 0 0 180px; align-self: center; margin: 0 3px; }
   .results-panel { order: 1; padding: 20px 0 24px; border-right: 0; }
   .results-heading { align-items: center; margin-bottom: 9px; }
