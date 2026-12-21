@@ -61,6 +61,7 @@ for (const item of batch.results) {
     api_url: item.api_url ?? null,
     http_status: item.http_status ?? null,
     error: item.error ?? null,
+    reason: item.reason ?? null,
   };
   const key = String(item.opportunity_index);
   const previous = entries[key];
@@ -82,6 +83,7 @@ for (const item of batch.results) {
         evidence: next.evidence,
         http_status: next.http_status,
         error: next.error,
+        reason: next.reason,
       },
     };
     preserved += 1;

@@ -238,8 +238,8 @@ export function Browser() {
                       <span className="result-eligibility">Eligibility not independently verified</span>
                     </span>
                     <span className="row-chips">
-                      {!item.liveCheck && <StatusChip status={item.status} kind={item.statusKind} />}
-                      {item.liveCheck && <LiveCheckChip check={item.liveCheck} />}
+                      {!hasConfirmedLiveStatus(item.liveCheck) && <StatusChip status={item.status} kind={item.statusKind} />}
+                      {hasConfirmedLiveStatus(item.liveCheck) && <LiveCheckChip check={item.liveCheck} />}
                     </span>
                   </button>
                 ))}
@@ -260,8 +260,8 @@ export function Browser() {
               <p className="detail-label">Selected opportunity</p>
               <h2>{selected.name || "Untitled opportunity"}</h2>
               <div className="detail-chips">
-                {!selected.liveCheck && <StatusChip status={selected.status} kind={selected.statusKind} detail />}
-                {selected.liveCheck && <LiveCheckChip check={selected.liveCheck} detail />}
+                {!hasConfirmedLiveStatus(selected.liveCheck) && <StatusChip status={selected.status} kind={selected.statusKind} detail />}
+                {hasConfirmedLiveStatus(selected.liveCheck) && <LiveCheckChip check={selected.liveCheck} detail />}
               </div>
               <p className="detail-description">{selected.description || "No description provided by the source."}</p>
               <dl className="detail-facts">
@@ -273,10 +273,12 @@ export function Browser() {
                   <dd>
                     {selected.liveCheck ? (
                       <>
-                        {liveStatusLabel(selected.liveCheck.classification)} · checked {formatCheckedAt(selected.liveCheck.checked_at)} (confidence: {selected.liveCheck.confidence})
+                        {hasConfirmedLiveStatus(selected.liveCheck)
+                          ? liveStatusLabel(selected.liveCheck.classification)
+                          : "Not confirmed by live check"} · checked {formatCheckedAt(selected.liveCheck.checked_at)} (confidence: {selected.liveCheck.confidence})
                         <span className="detail-evidence">{selected.liveCheck.evidence}</span>
                       </>
-                    ) : "Status unknown · not yet checked. Source-list status is shown separately above."}
+                    ) : "Not checked yet. Source-list status is shown separately above."}
                   </dd>
                 </div>
                 {(selected.deadline !== null || selected.opening !== null) && (
@@ -307,7 +309,7 @@ export function Browser() {
       </main>
 
       <footer id="data-notes" className="site-footer">
-        <p>Community-maintained opportunity directory. Source labels, status, eligibility, and dates are shown as provided and may be incomplete or outdated. Live checks reflect a public page or ATS API at the checked time and are not provider verification.{results?.liveCoverage.checked ? ` ${results.liveCoverage.checked.toLocaleString()} listings live-checked so far.` : ""}</p>
+        <p>Community-maintained opportunity directory. Source labels, status, eligibility, and dates are shown as provided and may be incomplete or outdated. Live checks reflect a public page or ATS API at the checked time and are not provider verification.{results?.liveCoverage.checked ? ` ${(results.liveCoverage.open + results.liveCoverage.closed).toLocaleString()} listings have a confirmed live status; ${results.liveCoverage.unknown.toLocaleString()} could not be confirmed.` : ""}</p>
         <div><a href="https://github.com/adriangbustos/UnderGuide" target="_blank" rel="noreferrer">GitHub repository</a><span>·</span><a href="https://github.com/adriangbustos/UnderGuide/issues/new" target="_blank" rel="noreferrer">Suggest an update</a></div>
       </footer>
     </>
@@ -333,6 +335,10 @@ const STATUS_ICONS = {
 } as const;
 
 const LIVE_LABELS = { open: "Open", closed: "Closed", unknown: "Status unknown" } as const;
+
+function hasConfirmedLiveStatus(check: LiveCheck | null): check is LiveCheck & { classification: "open" | "closed" } {
+  return check?.classification === "open" || check?.classification === "closed";
+}
 
 function liveStatusLabel(classification: LiveCheck["classification"]) {
   return LIVE_LABELS[classification];
