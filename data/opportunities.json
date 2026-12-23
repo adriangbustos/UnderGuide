@@ -78965,5 +78965,24 @@
             "AI / Machine Learning",
             "Data"
         ]
+    },
+    {
+        "name": "HCII Summer Undergraduate Research Program",
+        "description": "Paid, 10-week Research Experience for Undergraduates in Human-Computer Interaction at Carnegie Mellon University (Pittsburgh, PA). Summer 2027 runs May 24 to July 30, 2027. Students conduct cutting-edge HCI research with CMU faculty, with potential for publication.",
+        "tags": [
+            "research",
+            "internship",
+            "undergraduate",
+            "human-computer interaction",
+            "paid"
+        ],
+        "dates_approx": "Summer 2027; May 24 ? July 30, 2027; 10 weeks",
+        "location": "Pittsburgh, PA (Carnegie Mellon University)",
+        "source_url": "https://hcii.cmu.edu/summer-research-program",
+        "status": "Open status not confirmed",
+        "source": "HCII Summer Research Program",
+        "career": [
+            "Research"
+        ]
     }
 ]
